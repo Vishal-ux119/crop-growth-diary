@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "Crop Growth Diary",
+    "slug": "crop-growth-diary",
+    "scheme": "cropgrowthdiary",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#214E32"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cropgrowthdiary.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Capture photos of your crops for your growth diary.",
+        "NSPhotoLibraryUsageDescription": "Attach existing crop and profile photos.",
+        "NSLocationWhenInUseUsageDescription": "Show accurate local weather for your farm."
+      }
+    },
+    "android": {
+      "package": "com.cropgrowthdiary.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#F5F7F1",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "READ_MEDIA_IMAGES",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "POST_NOTIFICATIONS",
+        "VIBRATE"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-sqlite",
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Crop Growth Diary to attach crop and profile photos.",
+          "cameraPermission": "Allow Crop Growth Diary to capture crop growth photos."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Crop Growth Diary to fetch local weather for your farm."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#2D6A42"
+        }
+      ]
+    ]
+  }
+}

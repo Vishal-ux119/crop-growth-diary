@@ -1,0 +1,275 @@
+import type { AppSettings, Crop, CropNote, Observation, Reminder, UserProfile } from '../types';
+import { addDaysISO, todayISO } from './date';
+
+export const DEFAULT_SETTINGS: AppSettings = {
+  darkMode: false,
+  language: 'en',
+  notificationsEnabled: true,
+  wateringNotifications: true,
+  fertilizerNotifications: true,
+  harvestNotifications: true,
+  weatherCity: 'Bengaluru, Karnataka',
+  weatherLat: 12.9716,
+  weatherLon: 77.5946,
+};
+
+export const WEATHER_CITIES = [
+  { name: 'Bengaluru, Karnataka', lat: 12.9716, lon: 77.5946 },
+  { name: 'Mysuru, Karnataka', lat: 12.2958, lon: 76.6394 },
+  { name: 'Pune, Maharashtra', lat: 18.5204, lon: 73.8567 },
+  { name: 'Nashik, Maharashtra', lat: 19.9975, lon: 73.7898 },
+  { name: 'Ludhiana, Punjab', lat: 30.901, lon: 75.8573 },
+  { name: 'Coimbatore, Tamil Nadu', lat: 11.0168, lon: 76.9558 },
+  { name: 'Hyderabad, Telangana', lat: 17.385, lon: 78.4867 },
+  { name: 'Jaipur, Rajasthan', lat: 26.9124, lon: 75.7873 },
+];
+
+export const DEFAULT_PROFILE: UserProfile = {
+  id: 'default-farmer',
+  name: 'Alex Morgan',
+  email: 'alex@greenfield.farm',
+  farmName: 'Greenfield Farm',
+  location: 'Karnataka, India',
+  joinedDate: addDaysISO(todayISO(), -140),
+};
+
+export function createSeedData(): {
+  crops: Crop[];
+  observations: Observation[];
+  notes: CropNote[];
+  reminders: Reminder[];
+} {
+  const today = todayISO();
+  const now = new Date().toISOString();
+
+  const crops: Crop[] = [
+    {
+      id: 'crop-tomatoes',
+      name: 'Tomatoes',
+      variety: 'Roma',
+      category: 'Vegetable',
+      plantingDate: addDaysISO(today, -42),
+      durationDays: 75,
+      estimatedHarvestDate: addDaysISO(today, 33),
+      location: 'North field',
+      description: 'Organic drip-irrigated Roma tomatoes trellised along the east-facing raised beds.',
+      stage: 'Flowering',
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'crop-spinach',
+      name: 'Spinach',
+      variety: 'Baby leaf',
+      category: 'Vegetable',
+      plantingDate: addDaysISO(today, -18),
+      durationDays: 45,
+      estimatedHarvestDate: addDaysISO(today, 27),
+      location: 'Kitchen plot',
+      description: 'Fast-growing leafy greens sown under partial morning shade with compost mulch.',
+      stage: 'Vegetative',
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'crop-corn',
+      name: 'Sweet corn',
+      variety: 'Golden Bantam',
+      category: 'Grain',
+      plantingDate: addDaysISO(today, -62),
+      durationDays: 85,
+      estimatedHarvestDate: addDaysISO(today, 23),
+      location: 'East field',
+      description: 'Block-planted sweet corn for strong wind pollination and full cob development.',
+      stage: 'Fruiting',
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'crop-marigold',
+      name: 'Marigold',
+      variety: 'African Orange',
+      category: 'Flower',
+      plantingDate: addDaysISO(today, -12),
+      durationDays: 65,
+      estimatedHarvestDate: addDaysISO(today, 53),
+      location: 'Border strip',
+      description: 'Companion border crop planted to attract pollinators and deter nematodes.',
+      stage: 'Seedling',
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'crop-wheat',
+      name: 'Wheat',
+      variety: 'Emmer',
+      category: 'Grain',
+      plantingDate: addDaysISO(today, -124),
+      durationDays: 120,
+      estimatedHarvestDate: addDaysISO(today, -4),
+      location: 'West field',
+      description: 'Heritage Emmer wheat harvested dry and stored in breathable burlap sacks.',
+      stage: 'Harvested',
+      createdAt: now,
+      updatedAt: now,
+    },
+  ];
+
+  const observations: Observation[] = [
+    {
+      id: 'obs-1',
+      cropId: 'crop-tomatoes',
+      date: today,
+      title: 'First yellow flower clusters open',
+      description: 'Healthy yellow blossoms appearing across rows 1 and 2. Tapped stakes gently to assist pollination.',
+      stage: 'Flowering',
+      heightCm: 58,
+      healthStatus: 'Thriving',
+      createdAt: now,
+    },
+    {
+      id: 'obs-2',
+      cropId: 'crop-tomatoes',
+      date: addDaysISO(today, -14),
+      title: 'Tied lower stems to trellis',
+      description: 'Pruned bottom suckers to improve airflow and secured main stems with soft jute twine.',
+      stage: 'Vegetative',
+      heightCm: 41,
+      healthStatus: 'Good',
+      createdAt: now,
+    },
+    {
+      id: 'obs-3',
+      cropId: 'crop-tomatoes',
+      date: addDaysISO(today, -32),
+      title: 'Strong seedling emergence',
+      description: 'Uniform germination across 95% of the bed. True leaves are rich deep green.',
+      stage: 'Seedling',
+      heightCm: 11,
+      healthStatus: 'Thriving',
+      createdAt: now,
+    },
+    {
+      id: 'obs-4',
+      cropId: 'crop-spinach',
+      date: addDaysISO(today, -1),
+      title: 'Dense tender leaves forming',
+      description: 'Deep green rosettes filling out nicely after morning watering. No pest damage spotted.',
+      stage: 'Vegetative',
+      heightCm: 14,
+      healthStatus: 'Thriving',
+      createdAt: now,
+    },
+    {
+      id: 'obs-5',
+      cropId: 'crop-corn',
+      date: addDaysISO(today, -2),
+      title: 'Cobs swelling with fresh silk',
+      description: 'Ears are firmly attached and silk tips are starting to bronze. Keep soil evenly moist.',
+      stage: 'Fruiting',
+      heightCm: 162,
+      healthStatus: 'Good',
+      createdAt: now,
+    },
+    {
+      id: 'obs-6',
+      cropId: 'crop-wheat',
+      date: addDaysISO(today, -4),
+      title: 'Harvest complete — 68 kg grain',
+      description: 'Heads snapped cleanly in cool morning air. Moisture reading ideal for storage.',
+      stage: 'Harvested',
+      heightCm: 108,
+      healthStatus: 'Thriving',
+      createdAt: now,
+    },
+  ];
+
+  const notes: CropNote[] = [
+    {
+      id: 'note-1',
+      cropId: 'crop-tomatoes',
+      date: addDaysISO(today, -2),
+      content: 'Add crushed eggshell or calcium-rich compost around base next week to prevent blossom-end rot.',
+      createdAt: now,
+    },
+    {
+      id: 'note-2',
+      cropId: 'crop-spinach',
+      date: addDaysISO(today, -5),
+      content: 'Harvest outer leaves first so the inner crown keeps producing for an extra 2 weeks.',
+      createdAt: now,
+    },
+    {
+      id: 'note-3',
+      cropId: 'crop-corn',
+      date: addDaysISO(today, -7),
+      content: 'East wind picked up on Tuesday; soil hilling around base stalks held everything upright.',
+      createdAt: now,
+    },
+  ];
+
+  const reminders: Reminder[] = [
+    {
+      id: 'rem-1',
+      cropId: 'crop-tomatoes',
+      kind: 'watering',
+      title: 'Deep root watering — Tomatoes',
+      date: today,
+      time: '06:30',
+      recurrence: 'daily',
+      enabled: true,
+      notes: 'Keep leaves dry; aim drip line at soil base.',
+      createdAt: now,
+    },
+    {
+      id: 'rem-2',
+      cropId: 'crop-spinach',
+      kind: 'watering',
+      title: 'Mist kitchen plot spinach',
+      date: addDaysISO(today, 1),
+      time: '07:00',
+      recurrence: 'daily',
+      enabled: true,
+      notes: 'Light soaking so tender leaves stay crisp.',
+      createdAt: now,
+    },
+    {
+      id: 'rem-3',
+      cropId: 'crop-corn',
+      kind: 'fertilizer',
+      title: 'Apply organic vermicompost top-dress',
+      date: addDaysISO(today, 2),
+      time: '08:00',
+      recurrence: 'biweekly',
+      enabled: true,
+      notes: 'Side-dress along row edges and water in gently.',
+      createdAt: now,
+    },
+    {
+      id: 'rem-4',
+      cropId: 'crop-corn',
+      kind: 'harvest',
+      title: 'Estimated Sweet corn harvest window',
+      date: addDaysISO(today, 23),
+      time: '07:30',
+      recurrence: 'once',
+      enabled: true,
+      notes: 'Check kernel milk stage before picking cobs.',
+      createdAt: now,
+    },
+    {
+      id: 'rem-5',
+      cropId: 'crop-tomatoes',
+      kind: 'fertilizer',
+      title: 'Potassium feed for fruiting',
+      date: addDaysISO(today, 4),
+      time: '09:00',
+      recurrence: 'weekly',
+      enabled: true,
+      notes: 'Seaweed extract diluted 1:20 for flowering beds.',
+      createdAt: now,
+    },
+  ];
+
+  return { crops, observations, notes, reminders };
+}
