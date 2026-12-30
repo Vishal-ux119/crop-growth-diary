@@ -1,17 +1,29 @@
 # Crop Growth Diary
 
-An agriculture-themed mobile app for keeping crop details and field notes together.
-The current first phase includes the Expo/TypeScript project, welcome and sign-in
-screens, and a dashboard with sample crops and recent activity.
+The primary app is built with **Flutter and Dart** in [`Flutter-App`](./Flutter-App/).
+The repository also contains a separate Expo project in [`Source-Code`](./Source-Code/);
+GitHub Actions builds the Flutter app for Android.
 
-## Run the app
+## Run the Flutter app
 
 ```powershell
-cd Source-Code
-npm install
-npm start
+cd Flutter-App
+flutter pub get
+flutter run
 ```
 
-Use the Expo Go app to scan the terminal QR code, or start an Android emulator and
-run `npm run android`. See [Source-Code/README.md](Source-Code/README.md) for setup
-details and current limitations.
+Run checks locally with:
+
+```powershell
+flutter analyze
+flutter test
+```
+
+## Download an Android APK
+
+The **Build Flutter Android APK** workflow runs on every push to `main` and can
+also be started manually from the repository's **Actions** tab. After a successful
+run, download the APK from the run's **Artifacts** section.
+
+The workflow artifact is a debug-signed release APK for testing and sideloading;
+it is not configured for Play Store publishing.

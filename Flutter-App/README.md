@@ -1,17 +1,25 @@
-# crop_growth_diary
+# Crop Growth Diary — Flutter app
 
-A new Flutter project.
+This app is built with Flutter and Dart.
 
-## Getting Started
+## Run locally
 
-This project is a starting point for a Flutter application.
+```powershell
+flutter pub get
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
+Run the analyzer and tests with:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```powershell
+flutter analyze
+flutter test
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Download the Android APK
+
+GitHub Actions builds a release APK on pushes to `main` and supports manual runs.
+Open the successful run in the repository's **Actions** tab and download the
+`crop-growth-diary-android-apk` artifact.
+
+The APK is debug-signed for testing and sideloading, not Play Store publishing.

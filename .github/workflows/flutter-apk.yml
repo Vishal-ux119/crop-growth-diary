@@ -1,0 +1,52 @@
+name: Build Flutter Android APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Get dependencies
+        working-directory: Flutter-App
+        run: flutter pub get
+
+      - name: Analyze Dart code
+        working-directory: Flutter-App
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run Flutter tests
+        working-directory: Flutter-App
+        run: flutter test
+
+      - name: Build release APK
+        working-directory: Flutter-App
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: crop-growth-diary-android-apk
+          path: Flutter-App/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
